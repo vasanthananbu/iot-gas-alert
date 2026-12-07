@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "ESP32 Gas Leakage Detection Project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "chip-mq135", "id": "mq135", "top": 180, "left": 280, "attrs": { "ppm": "100" } },
+    { "type": "chip-mq6", "id": "mq6", "top": 300, "left": 280, "attrs": { "adc02": "300" } },
+    { "type": "wokwi-dht22", "id": "dht", "top": -140, "left": 300, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledRed", "top": -100, "left": -170, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "ledYellow", "top": -20, "left": -170, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "ledGreen", "top": 60, "left": -170, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "rRed", "top": -100, "left": -90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rYellow", "top": -20, "left": -90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rGreen", "top": 60, "left": -90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 180, "left": -170, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "mq135:A0", "esp:34", "green", [] ],
+    [ "mq135:VCC", "esp:5V", "red", [] ],
+    [ "mq135:GND", "esp:GND.1", "black", [] ],
+    [ "mq6:OUT", "esp:35", "blue", [] ],
+    [ "mq6:VCC", "esp:5V", "red", [] ],
+    [ "mq6:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:15", "green", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "esp:18", "rRed:1", "red", [] ],
+    [ "rRed:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "esp:GND.1", "black", [] ],
+    [ "esp:19", "rYellow:1", "orange", [] ],
+    [ "rYellow:2", "ledYellow:A", "orange", [] ],
+    [ "ledYellow:C", "esp:GND.1", "black", [] ],
+    [ "esp:21", "rGreen:1", "green", [] ],
+    [ "rGreen:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "esp:GND.1", "black", [] ],
+    [ "esp:23", "buzzer:1", "purple", [] ],
+    [ "buzzer:2", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
